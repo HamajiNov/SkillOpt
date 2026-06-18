@@ -1,0 +1,23 @@
+{
+  "name": "spec-initial",
+  "version": "0.1.0+codex.20260618081346",
+  "description": "Initializes SPEC-managed projects and drives SPEC-based implementation workflows.",
+  "author": {
+    "name": "jzs"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Spec Initial",
+    "shortDescription": "Initialize and execute SPEC workflows.",
+    "longDescription": "Spec Initial bootstraps SPEC-driven engineering from AGENTS.md, PRD.md, existing docs, and repository structure, then provides spec-driven-dev as the execution layer for product versions, sub SPEC constraints, implementation records, tests, acceptance, release, and rollback.",
+    "developerName": "jzs",
+    "category": "Productivity",
+    "capabilities": [
+      "Project documentation",
+      "Engineering specifications",
+      "Requirements planning",
+      "Version execution"
+    ],
+    "defaultPrompt": "Spec Initial\uff1a\u8bfb\u53d6 AGENTS.md \u548c PRD.md\uff0c\u5e2e\u6211\u521d\u59cb\u5316 SPEC.md\u3002"
+  }
+}
