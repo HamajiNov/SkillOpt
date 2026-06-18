@@ -1,0 +1,23 @@
+name: Spec Workflow Plugin
+
+on:
+  push:
+    paths:
+      - "plugins/codex/plugins/spec-initial/**"
+      - "plugins/codex/skills/spec-driven-dev/**"
+      - "plugins/codex/scripts/*spec-workflow.sh"
+      - ".github/workflows/spec-workflow.yml"
+  pull_request:
+    paths:
+      - "plugins/codex/plugins/spec-initial/**"
+      - "plugins/codex/skills/spec-driven-dev/**"
+      - "plugins/codex/scripts/*spec-workflow.sh"
+      - ".github/workflows/spec-workflow.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate SPEC workflow plugin package
+        run: bash plugins/codex/scripts/validate-spec-workflow.sh

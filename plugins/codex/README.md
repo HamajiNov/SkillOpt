@@ -1,4 +1,11 @@
-# SkillOpt-Sleep — Codex integration
+# SkillOpt Codex integrations
+
+This directory contains Codex integrations shipped with SkillOpt:
+
+- `SkillOpt-Sleep`: a nightly skill improvement loop.
+- `Spec Initial`: a SPEC workflow plugin with `spec-initial` and `spec-driven-dev`.
+
+## SkillOpt-Sleep
 
 Give your **Codex** agent a nightly **sleep cycle**: it reviews past sessions
 offline, replays your recurring tasks on your own Codex budget, and consolidates
@@ -14,10 +21,13 @@ as the Claude Code plugin (`skillopt_sleep`), wrapped for Codex.
 ## What Codex supports (and what we use)
 
 Codex (`@openai/codex`) extends via **`AGENTS.md`** instructions, **skills** at
-`~/.agents/skills/<name>/SKILL.md`, and plugins that can distribute skills.
+`~/.agents/skills/<name>/SKILL.md`, user-level Codex skills, and plugins that
+can distribute skills through a local marketplace.
 Custom prompts are deprecated in Codex, so this integration is skill-first: the
 installed `skillopt-sleep` skill contains the launch commands and operating
 rules. The shared runner remains a plain shell entrypoint that the skill calls.
+The SPEC workflow also ships a plugin package plus direct fallback skills for
+Codex builds that expose marketplace management but not plugin activation.
 
 ## Install
 
@@ -61,6 +71,47 @@ controllable knobs (`--gate on|off`, `--rollouts-k`, `--budget-tokens`,
 `--preferences`, optimizer/target split) work identically — see
 [the SkillOpt-Sleep guide section](https://microsoft.github.io/SkillOpt/docs/guideline.html#sleep).
 
+## Spec Initial
+
+`Spec Initial` is a Codex plugin for SPEC-managed software development. It
+bundles two skills:
+
+- `spec-initial`: initializes the SPEC system from `AGENTS.md`, `PRD.md`,
+  existing docs, and repository structure.
+- `spec-driven-dev`: executes feature, bugfix, refactor, product-version,
+  acceptance, release, and rollback work after the SPEC system exists.
+
+Install from a clone:
+
+```bash
+git clone https://github.com/HamajiNov/SkillOpt.git SkillOpt
+cd SkillOpt
+bash plugins/codex/scripts/install-spec-workflow.sh
+```
+
+The installer:
+
+1. Copies the plugin package to `~/plugins/spec-initial`.
+2. Registers it in `~/.agents/plugins/marketplace.json`.
+3. Installs direct fallback skills to `~/.codex/skills/spec-initial` and
+   `~/.codex/skills/spec-driven-dev`, so the workflow is usable even when the
+   local `codex` CLI exposes marketplace management but not plugin activation.
+
+Open a new Codex thread after installation so the refreshed skills are loaded.
+
+Validate the package:
+
+```bash
+bash plugins/codex/scripts/validate-spec-workflow.sh
+```
+
+Primary files:
+
+- [`plugins/spec-initial`](./plugins/spec-initial/)
+- [`skills/spec-driven-dev/SKILL.md`](./skills/spec-driven-dev/SKILL.md)
+- [`scripts/install-spec-workflow.sh`](./scripts/install-spec-workflow.sh)
+- [`scripts/validate-spec-workflow.sh`](./scripts/validate-spec-workflow.sh)
+
 ## Notes / status
 
 - Codex's `exec` runs shell, so the real-tool-loop replay (e.g. the
@@ -69,3 +120,6 @@ controllable knobs (`--gate on|off`, `--rollouts-k`, `--budget-tokens`,
   are the reusable Codex workflow surface; mention `skillopt-sleep` explicitly
   or ask for a sleep/dream/offline self-improvement run and Codex can load the
   skill.
+- The current `codex` CLI can manage plugin marketplaces on this machine, but it
+  does not expose `codex plugin add`. The SPEC installer therefore registers the
+  personal marketplace and also installs direct fallback skills.
