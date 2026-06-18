@@ -1,0 +1,23 @@
+{
+  "name": "prd-initial",
+  "version": "0.1.0+codex.20260618234000",
+  "description": "Creates and normalizes PRD.md from product context, PM drafts, and optional pm-skills output.",
+  "author": {
+    "name": "jzs"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PRD Initial",
+    "shortDescription": "Create canonical PRD.md.",
+    "longDescription": "PRD Initial prepares the product requirements layer before SPEC management. It can use PM draft workflows such as phuryn/pm-skills when available to create PRD-[product-name].md, then normalizes the result into the canonical root PRD.md used by Spec Initial.",
+    "developerName": "jzs",
+    "category": "Productivity",
+    "capabilities": [
+      "Product requirements",
+      "PRD normalization",
+      "Product validation",
+      "Spec Initial preparation"
+    ],
+    "defaultPrompt": "PRD Initial: create a PRD draft, then normalize it into PRD.md for Spec Initial."
+  }
+}

@@ -1,0 +1,27 @@
+name: PRD Workflow Plugin
+
+on:
+  push:
+    paths:
+      - "plugins/codex/plugins/prd-initial/**"
+      - "plugins/codex/skills/prd-initial/**"
+      - "plugins/codex/skills/prd-normalize/**"
+      - "plugins/codex/skills/prd-red-team/**"
+      - "plugins/codex/scripts/*prd-workflow.sh"
+      - ".github/workflows/prd-workflow.yml"
+  pull_request:
+    paths:
+      - "plugins/codex/plugins/prd-initial/**"
+      - "plugins/codex/skills/prd-initial/**"
+      - "plugins/codex/skills/prd-normalize/**"
+      - "plugins/codex/skills/prd-red-team/**"
+      - "plugins/codex/scripts/*prd-workflow.sh"
+      - ".github/workflows/prd-workflow.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate PRD workflow plugin package
+        run: bash plugins/codex/scripts/validate-prd-workflow.sh

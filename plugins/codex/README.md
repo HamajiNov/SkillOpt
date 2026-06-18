@@ -3,6 +3,8 @@
 This directory contains Codex integrations shipped with SkillOpt:
 
 - `SkillOpt-Sleep`: a nightly skill improvement loop.
+- `PRD Initial`: a PRD initialization plugin that creates canonical `PRD.md`
+  before SPEC management.
 - `Spec Initial`: a SPEC workflow plugin with `spec-initial` and `spec-driven-dev`.
 
 ## SkillOpt-Sleep
@@ -112,6 +114,54 @@ Primary files:
 - [`scripts/install-spec-workflow.sh`](./scripts/install-spec-workflow.sh)
 - [`scripts/validate-spec-workflow.sh`](./scripts/validate-spec-workflow.sh)
 
+## PRD Initial
+
+`PRD Initial` is a Codex plugin for product requirements before SPEC-managed
+engineering work. It bundles three skills:
+
+- `prd-initial`: creates or refreshes canonical root `PRD.md`.
+- `prd-normalize`: converts `PRD-[product-name].md`, briefs, meeting notes, or
+  PM drafts into canonical `PRD.md`.
+- `prd-red-team`: stress-tests `PRD.md` before `Spec Initial` handoff.
+
+Install from a clone:
+
+```bash
+git clone https://github.com/HamajiNov/SkillOpt.git SkillOpt
+cd SkillOpt
+bash plugins/codex/scripts/install-prd-workflow.sh
+```
+
+The installer:
+
+1. Copies the plugin package to `~/plugins/prd-initial`.
+2. Registers it in `~/.agents/plugins/marketplace.json`.
+3. Installs direct fallback skills to `~/.codex/skills/prd-initial`,
+   `~/.codex/skills/prd-normalize`, and `~/.codex/skills/prd-red-team`.
+4. Attempts to install the upstream `phuryn/pm-skills` dependency:
+   - first by registering the Codex marketplace;
+   - then by installing `pm-execution@pm-skills` if the local Codex CLI supports
+     `codex plugin add`;
+   - otherwise by cloning `phuryn/pm-skills` and copying PRD-relevant
+     `pm-execution` skills into `~/.codex/skills`.
+
+Set `PRD_INITIAL_SKIP_PM_SKILLS=1` to skip the upstream dependency attempt.
+
+Validate the package:
+
+```bash
+bash plugins/codex/scripts/validate-prd-workflow.sh
+```
+
+Primary files:
+
+- [`plugins/prd-initial`](./plugins/prd-initial/)
+- [`skills/prd-initial/SKILL.md`](./skills/prd-initial/SKILL.md)
+- [`skills/prd-normalize/SKILL.md`](./skills/prd-normalize/SKILL.md)
+- [`skills/prd-red-team/SKILL.md`](./skills/prd-red-team/SKILL.md)
+- [`scripts/install-prd-workflow.sh`](./scripts/install-prd-workflow.sh)
+- [`scripts/validate-prd-workflow.sh`](./scripts/validate-prd-workflow.sh)
+
 ## Notes / status
 
 - Codex's `exec` runs shell, so the real-tool-loop replay (e.g. the
@@ -122,4 +172,6 @@ Primary files:
   skill.
 - The current `codex` CLI can manage plugin marketplaces on this machine, but it
   does not expose `codex plugin add`. The SPEC installer therefore registers the
-  personal marketplace and also installs direct fallback skills.
+  personal marketplace and also installs direct fallback skills. The PRD
+  installer additionally clones `phuryn/pm-skills` and copies PRD-relevant
+  fallback skills when native plugin installation is unavailable.
